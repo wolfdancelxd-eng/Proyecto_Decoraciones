@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/auraData';
@@ -41,6 +41,22 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileOpen]);
+
+  const handleMobileNavClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    id: string,
+  ) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    setActiveSection(id);
+
+    const target = document.getElementById(id);
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 260);
+    }
+  };
 
   return (
     <header
@@ -141,7 +157,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
                   <a
                     key={link.id}
                     href={link.href}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(e) => handleMobileNavClick(e, link.id)}
                     className={`py-gutter-xs font-body text-body-md transition-colors duration-150 ${
                       isActive ? 'font-bold text-primary' : 'text-on-surface'
                     }`}
