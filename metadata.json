@@ -1,0 +1,6 @@
+{
+  "name": "Aura Eventos",
+  "description": "Creamos momentos que merecen ser recordados. Agencia boutique de decoración y ambientación social para cumpleaños, matrimonios, baby showers y celebraciones especiales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

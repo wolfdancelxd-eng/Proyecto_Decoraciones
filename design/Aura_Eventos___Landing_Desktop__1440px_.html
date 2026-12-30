@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Eventos — Creamos momentos que merecen ser recordados</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f51f286d65b7c4f8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rosa-empolvado': '#D9A5AE',
+        'on-rosa-empolvado': '#302B2C',
+        'champagne': '#E8D7C3',
+        'on-champagne': '#302B2C',
+        'marfil': '#FAF7F2',
+        'on-marfil': '#302B2C',
+        'dorado-suave': '#B99A62',
+        'on-dorado-suave': '#271900',
+        'texto-oscuro': '#302B2C',
+        'primary': '#633C44',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFECEE',
+        'on-primary-soft': '#301219',
+        'secondary': '#E8D7C3',
+        'on-secondary': '#302B2C',
+        'accent': '#B99A62',
+        'on-accent': '#271900',
+        'surface': '#FAF7F2',
+        'on-surface': '#302B2C',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F0EB',
+        'surface-container': '#E8D7C3',
+        'surface-container-high': '#F1E0CC',
+        'on-surface-variant': '#504445',
+        'outline': '#827375',
+        'outline-variant': '#D4C2C4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin-desktop': '80px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Navbar fija al desplazarse -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#inicio" class="flex items-center gap-gutter-sm group">
+          <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">Aura Eventos</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex items-center gap-gutter-xl">
+          <a href="#inicio" class="font-body text-body-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Inicio</a>
+          <a href="#servicios" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Servicios</a>
+          <a href="#galeria" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Galería</a>
+          <a href="#nosotros" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Nosotros</a>
+          <a href="#contacto" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Contacto</a>
+        </nav>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="https://wa.me/51999000111?text=Hola%20Aura%20Eventos%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dorado-suave">
+          <span data-design-text-token="label-lg">Solicitar cotización</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero principal -->
+      <section id="inicio" class="max-w-7xl mx-auto px-page-margin-desktop pt-section-sm pb-section-lg">
+        <div class="grid grid-cols-12 items-center gap-gutter-xl">
+          <!-- Columna texto -->
+          <div class="col-span-6 flex flex-col items-start gap-gutter-lg pr-gutter-lg">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-block w-8 border-t border-dorado-suave" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-primary uppercase tracking-widest" data-design-text-token="label-md">Creamos momentos que merecen ser recordados</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">Transformamos tus celebraciones en momentos inolvidables</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">Diseñamos espacios únicos para celebrar tus momentos más especiales con arreglos florales de autor, paletas armoniosas y una ambientación pensada hasta el último detalle.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="https://wa.me/51999000111?text=Hola%20Aura%20Eventos%2C%20quiero%20cotizar%20mi%20evento" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-rosa-empolvado text-on-rosa-empolvado px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dorado-suave">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Cotizar por WhatsApp</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#galeria" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dorado-suave">
+                <span data-design-text-token="label-lg">Ver nuestros eventos</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna imagen protagonista -->
+          <div class="col-span-6 relative">
+            <div class="rounded-xl bg-champagne p-gutter-md border border-outline-variant">
+              <div class="rounded-lg overflow-hidden aspect-[4/3] bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkvIGxJ-PS-kTPC4HdeedTnv5CsE7wsNazV6L4bWdcNG6b7LAFR7XCCjeYsIROtH6yOeLJaX7puAKfplTctQQ_o9CEOjNrZkAEBf5vKQpD1MwTtWJ1GYUBskNGJtd4FWBBvcaEHDYI10yCab8zH8s5fRKgHGetAtxRCyX3xOjk1MGv5FqZOCcJ-MskKr7AofNYQSekwn2fuHSGM94FntaqpPmWUlNHAumRK_Q1TgDH-W5aLlruFtY1Gw" alt="Decoración de cumpleaños premium con arco de globos en rosa empolvado y champagne, flores frescas y detalles dorados" class="w-full h-full object-cover" data-stitch-original-src="4574c7dec481115f===../../images/hero_cumpleanos.jpg">
+              </div>
+            </div>
+            <!-- Detalle editorial flotante -->
+            <div class="mt-gutter-md flex items-center justify-between px-gutter-sm">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Ambientación boutique · Flores frescas &amp; globos orgánicos</span>
+              <span class="inline-flex items-center gap-gutter-xs text-dorado-suave" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Servicios -->
+      <section id="servicios" class="bg-surface-container-low py-section-lg border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin-desktop flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-label text-label-md text-primary uppercase tracking-widest" data-design-text-token="label-md">Nuestros servicios</span>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Escenografías pensadas para cada ocasión especial</h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty" data-design-text-token="body-md">
+              Cada montaje combina diseño floral, mobiliario curado e iluminación cálida.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-4 items-stretch gap-gutter-lg">
+            <!-- Servicio 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col justify-between h-full">
+              <div class="overflow-hidden aspect-[4/3] bg-champagne">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVaNvyXuRHQVLFUakpCg6iFkiqLpKWgsCFVsDnWqDnURe1sJZu6qpH7i8IdfzHLVpGHlnm6WWVQeexI5KFLcPsraKPxDXmx6MdqQKGd2eJvL_zPml79qEYCWF3vmPB1ovitM7gqYQmhhKOJdcoArmL08t72Uc1xmOceROHziHVxb-_dv8p56FmeC8TPJX0TAvz69SOyBc__2jK-9qhUhEAAV_LJ2huDPRTqklas1a_y0Yg8UmjOwZkOf5wVyo" alt="Decoración de cumpleaños y fiestas temáticas con globos y flores" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="1d253cddc31071f6===../../images/servicio_cumpleanos.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Cumpleaños y fiestas temáticas</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Mesas principales, arcos orgánicos y conceptos creativos hechos a tu medida.
+                  </p>
+                </div>
+                <footer>
+                  <a href="#contacto" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Descubrir servicio</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Servicio 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col justify-between h-full">
+              <div class="overflow-hidden aspect-[4/3] bg-champagne">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMAZPH5F2uvqmnCz6Urxx5Nl0qTR3waWlTk_2OeVlxYj80VoW1bx2qiQU-1D7f1ppUZCGSlGrOHcS60efbb8h97GEkzQGVzr0AdP1DIz7VjsLy1jRG9zjUOblPX2tx9GomDK4xgTwvhbnFgRmAqmhjNEWLAczTSoyI1tZvfV9oJ4cl0ElSaE3MoSfotImJ-KLNhsuq39gfWDc_yQDKiVuTn-270Cyz6Lufo-Fl_rwn79MJdOLZaQv-QNmmkatT" alt="Ambientación romántica para matrimonios y aniversarios" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="b29c4bdadac68c5d===../../images/servicio_matrimonios.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Matrimonios y aniversarios</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Atmósferas románticas con flores frescas, velas altas y mesas de ensueño.
+                  </p>
+                </div>
+                <footer>
+                  <a href="#contacto" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Descubrir servicio</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Servicio 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col justify-between h-full">
+              <div class="overflow-hidden aspect-[4/3] bg-champagne">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsbMaFcmsN9g8yw9rq39QCCjohiETmRuQFPWI9GAD8i7FYGGwm1eBk3Oa_Q3AIzFhwmkcAdoILqnFGdozBnb_ZPWkxkghcP8bpGhkMuWZWFFRVuIzitcyR3byiTnBtrGPsg8bJ9iuVjPxXIHhMlb1TLK1G9TSUBu3XehG-kIMmdjWPtbrOG35ko0Sn-CUqtW48BAayjg3GppElxQPzBlHA5zJPrXTKmlP9b_1uV6CYfch4pigZ27KRWYTArw" alt="Decoración delicada para baby showers y revelaciones de género" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="d0620f2e9f33c3d0===../../images/servicio_babyshower.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Baby showers y revelaciones de género</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Tonos pastel, texturas suaves y rincones fotográficos llenos de ternura.
+                  </p>
+                </div>
+                <footer>
+                  <a href="#contacto" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Descubrir servicio</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Servicio 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col justify-between h-full">
+              <div class="overflow-hidden aspect-[4/3] bg-champagne">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_4fZ5NWtL8RGKok8Cs5SGPdws8VXmwQxFNUc3nApspg8eKpYc6F8372CWErVHixAUps7zUa-S66WDebtgwJpAXHZMIQ1ChZZmKK3dwwFaWtrVFk4lG6XLumWEZCbiuhwHR8ujOdH8j8PSPm30x4fqoy4dCbghquiX-tT2LjGUCrrbtoxzuzH24Epv3rSVcWwvS0ZE52mQqq1W1B1btVVRijlUvHjf8Z0EXIaUgJj5kZvp9xwdNE1uoRftX0q1ag" alt="Decoración sofisticada para quinceañeros y celebraciones especiales" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="a309d51a1d669831===../../images/servicio_quinceaneros.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Quinceañeros y celebraciones especiales</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Montajes protagonistas con cortinajes elegantes, luz cálida y acentos dorados.
+                  </p>
+                </div>
+                <footer>
+                  <a href="#contacto" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Descubrir servicio</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Galería de eventos (Grid asimétrico editorial) -->
+      <section id="galeria" class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col items-center text-center gap-gutter-sm max-w-2xl mx-auto">
+          <span class="font-label text-label-md text-primary uppercase tracking-widest" data-design-text-token="label-md">Galería de eventos</span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Cada celebración tiene su propia magia</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Una selección editorial de bodas íntimas, mesas dulces, cenas a la luz de las velas y jardines decorados.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-lg">
+          <!-- Pieza alta izquierda -->
+          <figure class="col-span-4 row-span-2 rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest flex flex-col">
+            <div class="flex-1 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDi5T3aaYow2OOMdbqfTNgaqNDmCNiPqg1VHRncUUeG-snl9-xGZLlfsgHnR_X4wAEdKEvoTKtPrHSJimeypgFDCtaMOWmxddppjC-Mfpa4VF5daD7g4GIs09WBIJHJ6TwBsAFSuU5agtu1DRy3JExaj6lLk56_IWZfrV9lqiaEJNYKD_Qxt1F3RVwP_wQyTv8PnZWoZKVzti3Wkffixy_gVCa-vvstQ5Jtt-PQ7AWGLRo" alt="Arco floral en jardín para ceremonia íntima" class="w-full h-full object-cover" data-stitch-original-src="b5bed77dcb326fca===../../images/galeria_1.jpg">
+            </div>
+            <figcaption class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Ceremonia en jardín · Rosas marfil y rosa empolvado
+            </figcaption>
+          </figure>
+
+          <!-- Pieza cuadrada centro arriba -->
+          <figure class="col-span-4 rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest flex flex-col">
+            <div class="aspect-square overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCLvUNldbKucGuCl0wBVLvntZhKx72Jeaw0ZPezXLiMFvxJ_QKFkWkloT9nR_3CuU-A9f7qARxlQs9npwuQAPc2334nm0bDC8iw8LMxHP3JDKEZMVwMRqo8MuZ2eKHwB2oLMv3pI1zcS9-c4TIFljCn16WEZBUiZ7TPM8mcnMbhAMNv2C7GczI2VPflIqfQs06QXtdlGWlqJQkkqJwjBmh8w90UzySPB9FNW6f4BpzaHK4" alt="Detalle de mesa con menú artesanal y cubertería dorada" class="w-full h-full object-cover" data-stitch-original-src="83c643eda018eae3===../../images/galeria_2.jpg">
+            </div>
+            <figcaption class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Papelería artesanal &amp; detalles en dorado suave
+            </figcaption>
+          </figure>
+
+          <!-- Pieza alta derecha -->
+          <figure class="col-span-4 row-span-2 rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest flex flex-col">
+            <div class="flex-1 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAX7-JRSV5qKRA36nyXEK3YnxFM7U1ykzd4wMj2brgK8j_Wc1iVmOym9C2Rv0_aAc8uYeI5My22k23oN_5sBa4TDTfVSuHT8XWPtAlCh4qSX2OX2yhxnni5IdLgQmBeStcHjiEYKQ8EjYwjgP-u5adP4WgEFTY63AysDwGFO2h1WWl5iNiMRFYfuJtPMMJqpDF5s0hYhz5W8w7ZuL5MHu2nDrQsnVuimIFAby-JGihjn-2S" alt="Mesa de torta minimalista con cascada de flores" class="w-full h-full object-cover" data-stitch-original-src="bebf10a38fe2cd99===../../images/galeria_4.jpg">
+            </div>
+            <figcaption class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Mesa principal · Pedestales orgánicos y cascada floral
+            </figcaption>
+          </figure>
+
+          <!-- Pieza centro abajo -->
+          <figure class="col-span-4 rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPFvhuh47AH5DeVcsMRewJXH3MjSQ98DEdtMn9wqYMX4zsJfLRYzOkyE_tnG-WXIkveSG0nSrnwn9PV-yYRXH6vhsG9rWsd73lF9e0vEcPxJF6Ht-EJlRWAx3oLkiwEg-WpVFGWBTLrMsPla6yyxUbGnf8Rtq_7Cf2NLfg8Ie_5Ibi1uIaq3hQvdFrQw1o9gGKW-nhIC5acOzPWMDm0pTJXK41oB27nUZuMhAcQGM80WU" alt="Cena de aniversario iluminada con velas y cristalería" class="w-full h-full object-cover" data-stitch-original-src="cd31b74c0ee62d96===../../images/galeria_5.jpg">
+            </div>
+            <figcaption class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Cena de aniversario · Velas y cristalería fina
+            </figcaption>
+          </figure>
+
+          <!-- Pieza panorámica inferior -->
+          <figure class="col-span-12 rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest flex flex-col">
+            <div class="aspect-[21/9] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAt6oOkiMh9AQ9tpHXKgrWJMSGk19ndLuNaUWS4Ag5kn675WSInYopcTtHPqEP8az35XcDW3I7ytDi7TVtaYYeXSz_mzZucaLMDq46c2kr2xhrbPOB2hR3ljtt55LRpNP1_DeC3dsy1wh4GI5UcKrOU-IrzIlK2qprw-GvSZPtksk15bnCXkLle9aCZFM_vx87ooqidtTsutHlSJmxDgO7LrK0kCwHWU5lHB9Au1OCiMpA" alt="Zona lounge exterior al atardecer con luces cálidas y sillones champagne" class="w-full h-full object-cover" data-stitch-original-src="4c62fda2b390db24===../../images/galeria_3.jpg">
+            </div>
+            <figcaption class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-variant flex items-center justify-between" data-design-text-token="body-sm">
+              <span>Lounge al aire libre · Terciopelo champagne e iluminación cálida</span>
+              <span class="text-primary font-label text-label-sm">Aura Eventos · Colección 2026</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Sobre nosotros -->
+      <section id="nosotros" class="bg-champagne py-section-lg border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin-desktop grid grid-cols-12 items-center gap-gutter-xl">
+          <div class="col-span-5">
+            <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-lowest p-gutter-sm">
+              <div class="rounded-lg overflow-hidden aspect-[3/4]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCJNr4h4I0ZkNXY01VmxAXifIfIeZFvfFXAv_cg64lOEg4z1LtemlkG4NjtD_hKt3Z9BpN68tMN45-UyUxMWTuKVVaNWDA1H0Ua5qI-l1hhoNRHlLBqIHXu3ozuvnO_rXMAUGc_6mjEgoaxyiynO6nQVRVK6MhgsOc8hy4zS-aiPfBlVJsAVfWTwJESXkkv_fxaDul-qcj_qun6vRE-8Vg0sYgI7Wxb8EhYul1eTyJTfeCxNPpXewC" alt="Diseñadora floral de Aura Eventos preparando un arreglo en tonos marfil y rosa empolvado" class="w-full h-full object-cover" data-stitch-original-src="291b25f12c7d640b===../../images/sobre_nosotros.jpg">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-7 flex flex-col gap-gutter-lg pl-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-primary uppercase tracking-widest" data-design-text-token="label-md">Sobre nosotros</span>
+              <h2 class="font-headline text-headline-lg text-on-champagne text-balance" data-design-text-token="headline-lg">Diseñamos experiencias, no solo decoraciones</h2>
+            </div>
+
+            <p class="font-body text-body-lg text-on-champagne max-w-prose text-pretty" data-design-text-token="body-lg">
+              En Aura Eventos creemos que cada celebración merece una atmósfera irrepetible. Escuchamos tu historia, cuidamos cada flor, tela y punto de luz, y te acompañamos con atención cercana para que disfrutes sin preocupaciones.
+            </p>
+
+            <!-- Tres valores -->
+            <div class="grid grid-cols-1 gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-start gap-gutter-md py-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-primary pt-gutter-xs" aria-hidden="true">palette</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-sm text-on-champagne" data-design-text-token="headline-sm">Creatividad</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Propuestas visuales frescas y originales que se alejan de lo genérico.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md py-gutter-sm border-t border-outline-variant">
+                <span class="material-symbols-outlined text-title-lg text-primary pt-gutter-xs" aria-hidden="true">favorite</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-sm text-on-champagne" data-design-text-token="headline-sm">Personalización</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cada paleta, mobiliario y detalle se adapta al carácter de tu celebración.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md py-gutter-sm border-t border-outline-variant">
+                <span class="material-symbols-outlined text-title-lg text-primary pt-gutter-xs" aria-hidden="true">diamond</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-sm text-on-champagne" data-design-text-token="headline-sm">Elegancia</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Acabados impecables, materiales nobles y equilibrio en cada rincón.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proceso de trabajo -->
+      <section class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col items-center text-center gap-gutter-sm max-w-2xl mx-auto">
+          <span class="font-label text-label-md text-primary uppercase tracking-widest" data-design-text-token="label-md">Proceso de trabajo</span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Así damos vida a tu evento</h2>
+        </div>
+
+        <div class="grid grid-cols-4 items-stretch gap-gutter-lg">
+          <!-- Paso 1 -->
+          <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-champagne text-on-champagne border border-dorado-suave font-label text-label-md">
+              <span data-design-text-token="label-md">01</span>
+            </span>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Cuéntanos tu idea</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Escríbenos por WhatsApp con la fecha, el tipo de celebración y tu inspiración inicial.
+            </p>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-champagne text-on-champagne border border-dorado-suave font-label text-label-md">
+              <span data-design-text-token="label-md">02</span>
+            </span>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Diseñamos tu propuesta</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Creamos un concepto visual con paleta de colores, flores, mobiliario y presupuesto claro.
+            </p>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-champagne text-on-champagne border border-dorado-suave font-label text-label-md">
+              <span data-design-text-token="label-md">03</span>
+            </span>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Preparamos cada detalle</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Nuestro equipo produce, traslada y monta la ambientación con puntualidad y cuidado absoluto.
+            </p>
+          </div>
+
+          <!-- Paso 4 -->
+          <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-champagne text-on-champagne border border-dorado-suave font-label text-label-md">
+              <span data-design-text-token="label-md">04</span>
+            </span>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Disfruta tu celebración</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Vive tu momento rodeado de belleza y tranquilidad; nosotros nos encargamos del resto.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonios (contenido de demostración) -->
+      <section class="bg-surface-container-low py-section-lg border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin-desktop flex flex-col gap-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-gutter-sm max-w-2xl mx-auto">
+            <span class="font-label text-label-md text-primary uppercase tracking-widest" data-design-text-token="label-md">Testimonios de demostración</span>
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Palabras de quienes celebraron con nosotros</h2>
+          </div>
+
+          <div class="grid grid-cols-3 items-stretch gap-gutter-lg">
+            <!-- Testimonio 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md h-full">
+              <header class="flex items-center gap-gutter-xs text-dorado-suave" aria-label="Calificación 5 de 5 estrellas">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  &#34;Cada rincón del cumpleaños de mi hija superó lo que imaginamos. La combinación en rosa empolvado y dorado fue pura delicadeza.&#34;
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Camila Mendoza</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cumpleaños temático · Demo</p>
+              </footer>
+            </article>
+
+            <!-- Testimonio 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md h-full">
+              <header class="flex items-center gap-gutter-xs text-dorado-suave" aria-label="Calificación 5 de 5 estrellas">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  &#34;Transformaron nuestro jardín en un escenario de boda íntima inolvidable. El trato por WhatsApp fue rapidísimo y muy cálido.&#34;
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lucía y Andrés Paredes</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Matrimonio civil · Demo</p>
+              </footer>
+            </article>
+
+            <!-- Testimonio 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md h-full">
+              <header class="flex items-center gap-gutter-xs text-dorado-suave" aria-label="Calificación 5 de 5 estrellas">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  &#34;El baby shower quedó soñado. Cuidaron cada detalle floral y nuestros invitados no dejaron de tomarse fotos todo el día.&#34;
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Valeria Castro</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Baby shower · Demo</p>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Final -->
+      <section id="contacto" class="bg-rosa-empolvado text-on-rosa-empolvado py-section-lg">
+        <div class="max-w-4xl mx-auto px-page-margin-desktop flex flex-col items-center text-center gap-gutter-lg">
+          <h2 class="font-headline text-headline-lg text-on-rosa-empolvado text-balance" data-design-text-token="headline-lg">
+            Tu próxima celebración merece algo extraordinario
+          </h2>
+          <p class="font-body text-body-lg text-on-rosa-empolvado max-w-prose text-pretty" data-design-text-token="body-lg">
+            Cuéntanos qué tienes en mente y creemos juntos un momento inolvidable
+          </p>
+          <a href="https://wa.me/51999000111?text=Hola%20Aura%20Eventos%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20para%20mi%20evento" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Solicitar cotización</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-outline-variant py-section-sm">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-12 items-start gap-gutter-lg">
+          <div class="col-span-4 flex flex-col gap-gutter-sm">
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Aura Eventos</span>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Creamos momentos que merecen ser recordados.
+            </p>
+          </div>
+
+          <nav aria-label="Navegación de pie de página" class="col-span-4 flex flex-wrap gap-gutter-lg">
+            <a href="#inicio" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Inicio</a>
+            <a href="#servicios" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Servicios</a>
+            <a href="#galeria" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Galería</a>
+            <a href="#nosotros" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Nosotros</a>
+            <a href="#contacto" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Contacto</a>
+          </nav>
+
+          <div class="col-span-4 flex items-center justify-end gap-gutter-lg">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Instagram</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Facebook</a>
+            <a href="https://wa.me/51999000111" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            © 2026 Aura Eventos. Todos los derechos reservados.
+          </p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Agencia boutique de decoración y ambientación social
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
