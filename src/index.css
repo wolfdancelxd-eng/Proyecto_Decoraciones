@@ -1,33 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand & semantic colors from Stitch design */
+/* Brand & semantic colors from Stitch design */
   --color-rosa-empolvado: #d9a5ae;
-  --color-on-rosa-empolvado: #302b2c;
+  --color-on-rosa-empolvado: #272223;
   --color-champagne: #e8d7c3;
-  --color-on-champagne: #302b2c;
+  --color-on-champagne: #272223;
   --color-marfil: #faf7f2;
-  --color-on-marfil: #302b2c;
-  --color-dorado-suave: #b99a62;
+  --color-on-marfil: #272223;
+  --color-dorado-suave: #9a7b42;
   --color-on-dorado-suave: #271900;
-  --color-texto-oscuro: #302b2c;
-  --color-primary: #633c44;
+  --color-texto-oscuro: #272223;
+  --color-primary: #573139;
   --color-on-primary: #ffffff;
   --color-primary-soft: #ffecee;
   --color-on-primary-soft: #301219;
   --color-secondary: #e8d7c3;
-  --color-on-secondary: #302b2c;
-  --color-accent: #b99a62;
+  --color-on-secondary: #272223;
+  --color-accent: #9a7b42;
   --color-on-accent: #271900;
   --color-surface: #faf7f2;
-  --color-on-surface: #302b2c;
+  --color-on-surface: #272223;
   --color-surface-container-lowest: #ffffff;
   --color-surface-container-low: #f3f0eb;
   --color-surface-container: #e8d7c3;
   --color-surface-container-high: #f1e0cc;
-  --color-on-surface-variant: #504445;
-  --color-outline: #827375;
-  --color-outline-variant: #d4c2c4;
+  --color-on-surface-variant: #423738;
+  --color-outline: #7a6b6d;
+  --color-outline-variant: #cbb7b9;
 
   /* Border radius scale */
   --radius-sm: 8px;
